@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CFA Level I study program</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CFA Study"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1f5fbf">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2433;--muted:#6b7280;--line:#e3e6eb;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e6f5ec;--no:#c0392b;--nob:#fbeaea;--warn:#b7791f}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--ink:#e6e8ec;--muted:#9aa3af;--line:#2e343d;--acc:#6aa3ff;--acc2:#1f2d44;--okb:#16301f;--nob:#3a1e1e}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0}header .muted{font-size:12px}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:none;color:var(--ink);border:0;padding:7px 12px;border-radius:7px;cursor:pointer;font-size:14px}
+nav button.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{max-width:980px;margin:0 auto;padding:20px}
+.hide{display:none!important}.muted{color:var(--muted)}.small{font-size:13px;color:var(--muted);margin:3px 0}
+button,.btnlike{background:var(--acc);color:#fff;border:1px solid var(--acc);border-radius:7px;padding:7px 14px;font-size:14px;cursor:pointer;display:inline-block}
+button.ghost,.btnlike.ghost{background:transparent;color:var(--acc)}button:disabled{opacity:.4;cursor:default}button.sm{padding:3px 9px;font-size:13px}
+button.bad{background:var(--no);border-color:var(--no)}button.ghost.bad{background:transparent;color:var(--no)}button.good{background:var(--ok);border-color:var(--ok)}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}.row.wrap{flex-wrap:wrap}.center{justify-content:center;text-align:center}
+input,select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}input[type=number]{width:70px}
+a{color:var(--acc)}h2{margin:.2em 0 .6em}h3{margin:1.4em 0 .5em}
+.dayhead{display:flex;align-items:center;gap:14px}.dayhead h2{margin:0}
+.focus{background:var(--acc2);border-radius:10px;padding:12px 14px;margin:12px 0}
+ol.tasks{list-style:none;padding:0;margin:0}ol.tasks li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+ol.tasks li.done{opacity:.6}.chk input{width:18px;height:18px;margin-top:3px}
+details{margin-top:6px}summary{cursor:pointer;color:var(--acc);font-size:13px}label.los{display:block;font-size:13px;margin:4px 0 4px 6px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:20px;background:#eef;color:#334;margin-bottom:4px}
+.t-ETH{background:#fde8e8;color:#9b1c1c}.t-QM{background:#e8eefe;color:#1e3a8a}.t-EC{background:#fef3c7;color:#92400e}.t-FSA{background:#e0f2fe;color:#075985}.t-CF{background:#ede9fe;color:#5b21b6}
+.t-EQ{background:#dcfce7;color:#166534}.t-FI{background:#fce7f3;color:#9d174d}.t-DER{background:#ffedd5;color:#9a3412}.t-ALT{background:#ecfccb;color:#3f6212}.t-PM{background:#e0e7ff;color:#3730a3}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.timer{font:600 18px ui-monospace,monospace;margin-right:8px}.timer.low{color:var(--no)}
+.bar{height:5px;background:var(--line);border-radius:4px;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}.qtext{font-size:16.5px;margin:6px 0 14px}
+.opts{display:flex;flex-direction:column;gap:8px}.opt{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+.opt:hover{border-color:var(--acc)}.opt .L{font-weight:700;color:var(--muted);min-width:16px}.opt.picked{border-color:var(--acc);background:var(--acc2)}
+.opt.right{border-color:var(--ok);background:var(--okb)}.opt.wrong{border-color:var(--no);background:var(--nob)}
+.expl{margin-top:14px;padding:12px;border-radius:8px}.expl.ok{background:var(--okb)}.expl.no{background:var(--nob)}
+.qnav{display:flex;gap:8px;align-items:center;margin-top:12px}.spacer{flex:1}.flag{font-size:13px}
+.grid-nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}.grid-nav button{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:2px 0;width:36px;font-size:12px}
+.grid-nav .ans{background:var(--acc2)}.grid-nav .flg{border-color:var(--warn);box-shadow:inset 0 -3px 0 var(--warn)}.grid-nav .cur{outline:2px solid var(--acc)}
+.tbl{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl tr.cur{background:var(--acc2)}.tbl tr.wk td{background:var(--bg);font-weight:700}.tbl tr.k-mock td:nth-child(3) a{font-weight:700;color:var(--no)}.tbl tr.k-review td:nth-child(3) a{font-style:italic}
+.mini{width:120px;height:8px;background:var(--line);border-radius:4px}.mini i{display:block;height:100%;border-radius:4px}.mini .g{background:var(--ok)}.mini .y{background:#d69e2e}.mini .r{background:var(--no)}
+.rev{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;padding:10px 14px;margin:8px 0}.rev.no{border-left-color:var(--no)}.rev p{margin:4px 0}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.topics{display:grid;grid-template-columns:1fr 1fr;font-size:13px}.modlist>div{margin:8px 0}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px;margin:16px auto;max-width:640px;min-height:200px;cursor:pointer;text-align:center}
+.flash .term{font-size:22px;font-weight:700;margin:14px 0}.flash .def{font-size:16px;text-align:left;border-top:1px solid var(--line);padding-top:14px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:140px}.stats b{font-size:22px;display:block}.stats span{font-size:12px;color:var(--muted)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none}#toast.on{opacity:1}
+.pbar{position:relative;height:14px;background:var(--line);border-radius:8px;min-width:90px}.pbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--acc),#3fa47a)}
+.pbar span{position:absolute;right:6px;top:-1px;font-size:11px;font-weight:700}.pbar.xl{height:28px;border-radius:14px}.pbar.xl i{border-radius:14px}.pbar.xl span{font-size:15px;top:4px;right:12px}
+.ovtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.big{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.lbl{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:14px}.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
+.part{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}.part:hover{border-color:var(--acc)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.calday{position:relative;overflow:hidden;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:6px 4px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.calday b,.calday small{position:relative;z-index:1}.calday small{font-size:10px;color:var(--muted)}.calday i{position:absolute;left:0;bottom:0;width:100%;background:var(--okb);z-index:0}
+.calday.k-mock{border-color:var(--no)}.calday.k-review{border-style:dashed}.calday.cur{outline:2px solid var(--acc)}
+.ovt td{vertical-align:middle}.ovt tr.tr{cursor:pointer}.ovt tr.tr:hover{background:var(--acc2)}.ovt .pbar{width:140px}.cg{color:var(--ok)}.cy{color:#b7791f}.cr{color:var(--no)}
+.mrow{padding:6px 0;border-bottom:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.mrow details{width:100%}.extras details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0}
+details.lec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}details.lec>summary{font-size:15px;color:var(--ink)}
+.lecbody{font-family:Georgia,"Times New Roman",serif;font-size:15.5px;line-height:1.55}.lecbody ul{padding-left:22px}.lecbody li{margin:3px 0}
+.lecbody table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.lecbody td,.lecbody th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.lecbody .ex{background:var(--okb);border:1px solid var(--line);border-left:4px solid #6a8f3a;border-radius:4px;padding:6px 12px;margin:8px 0 14px;font-size:14.5px}
+.lecbody .ex h4{margin:2px 0 4px;font:600 12px system-ui,sans-serif;color:#4d6b28;text-transform:uppercase;letter-spacing:.04em}.lecbody sub,.lecbody sup{font-size:70%}
+.lecfoot{border-top:1px solid var(--line);padding-top:8px}.chk2{font-size:14px}.lecintro{background:var(--acc2);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14px}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}#dlg.on{display:flex}
+.dlgbox{background:var(--card);border-radius:12px;padding:18px 20px;max-width:440px;width:100%}#codebox{width:100%;margin-top:8px;font:12px ui-monospace,monospace}
+@media (pointer:coarse){button,.btnlike{min-height:44px;padding:10px 16px;font-size:15px}button.sm{min-height:38px}nav button{min-height:44px}.opt{min-height:52px;font-size:16px}
+ input[type=checkbox]{width:24px;height:24px}.chk input{width:26px;height:26px}label.los{padding:6px 0}.grid-nav button{width:44px;height:40px}.calday{min-height:52px}input,select{font-size:16px}}
+@media (max-width:700px){header{padding:8px 12px;gap:8px}nav{overflow-x:auto;flex-wrap:nowrap;width:100%;-webkit-overflow-scrolling:touch}nav button{flex:none}main{padding:12px}
+ .ovt th:nth-child(n+5),.ovt td:nth-child(n+5){display:none}.ovt .pbar{width:90px}.cal{gap:4px}.topics{grid-template-columns:1fr}.qcard{padding:14px}}
+#warn{color:var(--no);font-size:13px}
+.method p,.method li{max-width:780px}.method table{max-width:900px}
+@media print{header,nav,button{display:none!important}.view{display:block!important}}
+details.exq{border:1px solid #cfe8d5;background:#f3fbf5;border-radius:8px;padding:8px 12px;margin:6px 0}details.exq summary{cursor:pointer;list-style:none}details.exq summary::-webkit-details-marker{display:none}details.exq[open]{background:#e9f7ee}.exa{margin-top:6px}
+header{padding-top:max(10px,env(safe-area-inset-top))}body{padding-bottom:env(safe-area-inset-bottom)}
+</style>
+</head>
+<body>
+<header><h1>CFA Level I · 5-week program</h1>
+<nav><button data-v="overview">Overview</button><button data-v="today">Today</button><button data-v="plan">Plan</button><button data-v="practice">Practice</button><button data-v="cards">Flashcards</button><button data-v="mocks">Mock exams</button><button data-v="progress">Progress</button><button data-v="method">Method</button></nav>
+<span class="muted" id="counts"></span> <span class="muted" id="sync"></span><span id="warn"></span></header>
+<main>
+<section class="view" id="v-overview"></section>
+<section class="view hide" id="v-today"></section>
+<section class="view hide" id="v-plan"></section>
+<section class="view hide" id="v-practice"></section>
+<section class="view hide" id="v-cards"></section>
+<section class="view hide" id="v-mocks"></section>
+<section class="view hide" id="v-progress"></section>
+<section class="view hide" id="v-quiz"></section>
+<section class="view hide" id="v-lecture"></section>
+<section class="view hide method" id="v-method">
+<h2>How this program works, and why</h2>
+<p>The plan is built around the study techniques with the strongest evidence in learning research, rather than re-reading and highlighting. The short version: <b>test yourself constantly, space it out, mix topics, and explain things to yourself</b>.</p>
+<table class="tbl"><tr><th>Technique</th><th>What the evidence says</th><th>Where it is in the plan</th></tr>
+<tr><td><b>Practice testing</b> (retrieval)</td><td>Rated "high utility" by Dunlosky et al. (2013). Recalling information strengthens memory far more than re-reading it (Roediger &amp; Karpicke, 2006). Pooled effect d ≈ 0.74 in Donoghue &amp; Hattie's (2021) meta-analysis of 242 studies.</td><td>Daily practice set, pretest, spaced review quiz, weekly timed tests, 2–3 mocks, flashcards, brain dump.</td></tr>
+<tr><td><b>Distributed (spaced) practice</b></td><td>Also "high utility"; the largest pooled effect (d ≈ 0.85) in Donoghue &amp; Hattie (2021). Reviewing across days beats cramming (Cepeda et al., 2006).</td><td>Every question and flashcard has a review box (Leitner system: 1, 2, 4, 8, 16, 32 days). The daily review quiz pulls due items from earlier topics.</td></tr>
+<tr><td><b>Interleaving</b></td><td>Mixing problem types forces you to choose the right method, which is exactly what the exam demands (Rohrer &amp; Taylor, 2007). d ≈ 0.47.</td><td>Review quizzes, weekly tests and mocks mix topics; practice sets shuffle concept and calculation items.</td></tr>
+<tr><td><b>Pretesting</b></td><td>Attempting questions before studying improves later learning, even when the first attempts are wrong (Richland, Kornell &amp; Kao, 2009).</td><td>10-minute pretest before each new day's reading.</td></tr>
+<tr><td><b>Self-explanation &amp; elaborative interrogation</b></td><td>"Moderate utility" (Dunlosky et al., 2013): explaining steps and asking "why is this true?" deepens understanding (d ≈ 0.54–0.56).</td><td>Active reading rule: after each section, close it and explain it in 2–3 sentences; tick LOS only when you can explain them.</td></tr>
+<tr><td><b>Re-reading, highlighting, summarising</b></td><td>"Low utility" (Dunlosky et al., 2013). Feels productive, but produces weaker long-term retention.</td><td>Kept to a minimum. Reading is targeted: LOS first, then the sections behind your mistakes.</td></tr>
+<tr><td><b>Sleep and breaks</b></td><td>Memory consolidates during sleep; fatigue hurts both learning and exam performance.</td><td>50/10 work blocks, a lighter review day every 7th day, a light final day.</td></tr></table>
+<h3>Assumptions (change them freely)</h3>
+<ul>
+<li><b>Start:</b> Day 1 is Saturday 12 December 2026, the day you started. Change the start date in the Plan tab and every date shifts. If you lose a day, move the start date one day later.</li>
+<li><b>Time:</b> about 5–6 hours on learning days, about 4 hours on review days, about 190 hours in total. CFA Institute suggests candidates usually need 300+ hours, so this is an intensive plan. If you have more time, stretch it: repeat each week's review day, or run the Week 5 cycle (re-study → drills → mock → review) again.</li>
+<li><b>Exam:</b> the curriculum in your library is for the February 2027 window (180 questions, 2 × 135 minutes). The plan ends ready for an exam right after Day 35. If your exam is later, keep doing daily spaced review and one mock-style session per week.</li>
+<li><b>Weighting:</b> time and question counts follow the official 2027 topic weights: Ethics 10–15%, Quant 11–14%, Economics 6–9%, FSA 11–14%, Corporate Finance 6–9%, Equity 11–14%, Fixed Income 11–14%, Derivatives 6–9%, Alternatives 6–9%, Portfolio Management 8–12%. Note that Quant now weighs almost twice as much as before, and Ethics less.</li>
+</ul>
+<h3>A normal learning day (≈ 5.5 h)</h3>
+<ol>
+<li><b>Spaced review, 30 min:</b> due flashcards + 20 mixed questions on earlier topics.</li>
+<li><b>Today's lecture, 20–45 min:</b> the condensed study guide section for each of today's modules, read in the app, with recall after each section. Then <b>repeat</b> the lectures from 1, 3 and 7 days ago (10–15 min).</li>
+<li><b>Pretest, 10 min:</b> 8 of today's questions, cold.</li>
+<li><b>Learn, 2.5–3 h:</b> per module: LOS → active reading → do the worked examples yourself. Tick each LOS you can explain without notes.</li>
+<li><b>Practice, 60–90 min:</b> today's full set (concept + calculation). Aim for ≥ 70%. Calculation drills generate new numbers, so redo them until they are automatic.</li>
+<li><b>Flashcards, 15 min</b> on today's glossary terms.</li>
+<li><b>Error log, 15 min:</b> label each miss (concept / calculation / misread) and fix the source.</li>
+<li><b>Brain dump, 10 min:</b> write today's formulas and rules from memory, then check.</li>
+</ol>
+<h3>Exam technique</h3>
+<ul><li>90 seconds per question on average. Skip and flag anything that takes longer, return at the end. Never leave a question blank: there is no penalty for guessing.</li>
+<li>Read the last line of the question first, then the data. Watch for "NOT", "least likely", "most appropriate".</li>
+<li>Use the approved calculator (TI BA II Plus or HP 12C) for every drill so its keystrokes become automatic.</li></ul>
+<h3>What is in here</h3>
+<ul><li>Links to every module in your library, with LOS checklists (from each topic's Module 0).</li>
+<li>Concept questions written for this program from the learning outcomes, with explanations. They are not CFA Institute questions: use them for practice, and take the official mock exams in the Learning Ecosystem as an extra check.</li>
+<li>Randomised calculation drills covering the main formulas of every topic: new numbers every time, distractors built from common mistakes.</li>
+<li>Flashcards: your StudySmarter set.</li>
+<li>Progress is saved on this device. Copy the progress code from the Progress tab now and then as a backup, or to move progress to another device.</li></ul>
+<p class="small">Sources: Dunlosky, Rawson, Marsh, Nathan &amp; Willingham (2013), <i>Improving Students' Learning With Effective Learning Techniques</i>, Psychological Science in the Public Interest 14(1). Donoghue &amp; Hattie (2021), <i>A Meta-Analysis of Ten Learning Techniques</i>, Frontiers in Education 6:581216. Roediger &amp; Karpicke (2006), Psychological Science 17(3). Cepeda et al. (2006), Psychological Bulletin 132(3). Rohrer &amp; Taylor (2007), Instructional Science 35. Richland, Kornell &amp; Kao (2009), Journal of Experimental Psychology: Applied 15(3). Topic weights: CFA Institute Level I exam page (2027 weights).</p>
+</section>
+</main>
+<div id="toast"></div><div id="dlg"></div>
+<script>
+window.QBANK = [];
+window.Q = function (t, m, q, a, w1, w2, e) {
+  var h = 0; for (var i = 0; i < q.length; i++) { h = (h * 31 + q.charCodeAt(i)) | 0; }
+  window.QBANK.push({ id: t + '-' + m + '-' + (h >>> 0).toString(36), t: t, m: m, q: q, a: a, w: [w1, w2], e: e });
+};
+</script>
+<script>
+window.WEB_BUILD = true; window.PWA_BUILD = true; window.FLASH = []; window.EXTRAS = [];
+</script>
+<script src="src/plan.js"></script>
+<script src="src/lectures.js"></script>
+<script>
+window.LIBRARY = Object.keys(window.LECTURES).filter(function (k) { return /^[A-Z]+-\d+$/.test(k); }).map(function (k) { var p = k.split('-'); return { t: p[0], m: +p[1], title: window.LECTURES[k].title, href: null, text: '', words: 0, los: [] }; });
+</script>
+<script src="src/generators.js"></script>
+<script src="src/q-ethics.js"></script>
+<script src="src/q-quant.js"></script>
+<script src="src/q-econ-cf.js"></script>
+<script src="src/q-fsa.js"></script>
+<script src="src/q-equity.js"></script>
+<script src="src/q-fi.js"></script>
+<script src="src/q-der-alt-pm.js"></script>
+<script src="src/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+</script>
+</body>
+</html>
