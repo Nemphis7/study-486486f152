@@ -77,6 +77,7 @@ details.lec{background:var(--card);border:1px solid var(--line);border-radius:10
 .method p,.method li{max-width:780px}.method table{max-width:900px}
 @media print{header,nav,button{display:none!important}.view{display:block!important}}
 details.exq{border:1px solid #cfe8d5;background:#f3fbf5;border-radius:8px;padding:8px 12px;margin:6px 0}details.exq summary{cursor:pointer;list-style:none}details.exq summary::-webkit-details-marker{display:none}details.exq[open]{background:#e9f7ee}.exa{margin-top:6px}
+.pdfptr{display:inline-block;font-size:13px;background:var(--acc2);color:var(--ink);border-radius:6px;padding:3px 8px;margin:4px 0}
 header{padding-top:max(10px,env(safe-area-inset-top))}body{padding-bottom:env(safe-area-inset-bottom)}
 </style>
 </head>
@@ -145,12 +146,24 @@ window.Q = function (t, m, q, a, w1, w2, e) {
 };
 </script>
 <script>
-window.WEB_BUILD = true; window.PWA_BUILD = true; window.FLASH = []; window.EXTRAS = [];
+window.WEB_BUILD = true; window.PWA_BUILD = true;
+</script>
+<script src="lib/_data/library.js"></script>
+<script src="lib/_data/flashcards.js"></script>
+<script>
+(function () {
+  var L = window.LIBRARY;
+  window.LIB_IMPORTED = !!(L && L.length && L[0].href);
+  var fix = function (h) { return h ? String(h).replace(/^\.\.\/Library\//, "lib/") : h; };
+  if (window.LIB_IMPORTED) { L.forEach(function (x) { x.href = fix(x.href); }); (window.EXTRAS || []).forEach(function (e) { e.items.forEach(function (i) { i.href = fix(i.href); }); }); }
+  else { window.LIBRARY = undefined; window.EXTRAS = []; }
+  window.FLASH = window.FLASH || []; window.EXTRAS = window.EXTRAS || [];
+})();
 </script>
 <script src="src/plan.js"></script>
 <script src="src/lectures.js"></script>
 <script>
-window.LIBRARY = Object.keys(window.LECTURES).filter(function (k) { return /^[A-Z]+-\d+$/.test(k); }).map(function (k) { var p = k.split('-'); return { t: p[0], m: +p[1], title: window.LECTURES[k].title, href: null, text: '', words: 0, los: [] }; });
+if (!window.LIB_IMPORTED) window.LIBRARY = Object.keys(window.LECTURES).filter(function (k) { return /^[A-Z]+-\d+$/.test(k); }).map(function (k) { var p = k.split('-'); return { t: p[0], m: +p[1], title: window.LECTURES[k].title, href: null, text: '', words: 0, los: [] }; });
 </script>
 <script src="src/generators.js"></script>
 <script src="src/q-ethics.js"></script>
@@ -160,6 +173,8 @@ window.LIBRARY = Object.keys(window.LECTURES).filter(function (k) { return /^[A-
 <script src="src/q-equity.js"></script>
 <script src="src/q-fi.js"></script>
 <script src="src/q-der-alt-pm.js"></script>
+<script src="src/fflate.js"></script>
+<script src="src/libstore.js"></script>
 <script src="src/app.js"></script>
 <script>
 if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });

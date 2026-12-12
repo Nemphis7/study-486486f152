@@ -6,6 +6,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const TOP = window.TOPICS, PLAN = window.PLAN, LIB = window.LIBRARY || [], FLASH = window.FLASH || [], GENS = window.GENS || [], BANK = window.QBANK || [];
 const ORDER = ['ETH', 'QM', 'EC', 'FSA', 'CF', 'EQ', 'FI', 'DER', 'ALT', 'PM'];
 const KEY = 'cfa1-study-program-v1';
+/* iPad app: the Library is imported once from a pack file and stored on the device (see src/libstore.js) */
+const pdfPtr = (t, m) => window.PWA_BUILD ? `<span class="pdfptr">Add your Library (Progress tab) to open the full module here</span>` : '';
 const BOX_DAYS = [0, 1, 2, 4, 8, 16, 32];
 
 /* ---------- state ---------- */
@@ -326,11 +328,11 @@ function buildTasks(d) {
       const los = L ? L.los : [];
       tasks.push({ k: `${t}-${m}`, txt: `<b>Deepen in the Library: ${esc(TOP[t].name)} · Module ${m}: ${esc(modTitle(t, m))}</b>${mins ? ` <span class="muted">(full text ≈ ${mins} min at reading pace; skim what you already know)</span>` : ''}
         <div class="small">After the lecture: read the LOS → read actively the parts that were new or unclear (close the page after each section and explain it to yourself in 2–3 sentences; ask "why is this true?") → do the curriculum examples yourself before looking at the solution.</div>` +
-        (L && L.href ? ` <a href="${encodeURI(L.href)}" target="_blank">Open module</a>` : (window.WEB_BUILD ? ' <span class="muted">(Library link only in the offline version on your PC)</span>' : ' <span class="muted">(run build_data.py to link the library)</span>')) +
+        (L && L.href ? ` <a href="${encodeURI(L.href)}" target="_blank">Open module</a>` : (window.PWA_BUILD ? ' ' + pdfPtr(t, m) : window.WEB_BUILD ? ' <span class="muted">(Library link only in the offline version on your PC)</span>' : ' <span class="muted">(run build_data.py to link the library)</span>')) +
         (los.length ? `<details><summary>${los.length} learning outcome statements: tick each one you can explain without notes</summary>` + los.map((l, i) => { const key = `${t}-${m}-${i}`; return `<label class="los"><input type="checkbox" data-los="${key}" ${S.los[key] ? 'checked' : ''}> ${esc(l)}</label>`; }).join('') + '</details>' : '') });
     }));
     tasks.push({ k: 'prac', txt: `<b>Practice set (60–90 min): ${nToday} questions</b> on today's modules (concept questions + randomised calculation drills, with explanations). Aim for ≥ 70%; if below, run it again later (calculations get new numbers each time).`, btn: ['Start practice', 'today'] });
-    tasks.push(window.WEB_BUILD ? { k: 'cardsT', txt: `<b>Flashcards (15 min)</b> for today's topic${p.mods.length > 1 ? 's' : ''} in your StudySmarter set.` } : { k: 'cardsT', txt: `<b>Flashcards (15 min)</b> for today's topic${p.mods.length > 1 ? 's' : ''}: first pass through new glossary terms.`, btn: ['Flashcards', 'cardstoday'] });
+    tasks.push(window.WEB_BUILD && !FLASH.length ? { k: 'cardsT', txt: `<b>Flashcards (15 min)</b> for today's topic${p.mods.length > 1 ? 's' : ''} in your StudySmarter set.` } : { k: 'cardsT', txt: `<b>Flashcards (15 min)</b> for today's topic${p.mods.length > 1 ? 's' : ''}: first pass through new glossary terms.`, btn: ['Flashcards', 'cardstoday'] });
   }
   if (p.test) tasks.push({ k: 'test', txt: `<b>Timed test: ${p.test.n} questions in ${p.test.min} minutes</b> (${p.test.topics.map(t => TOP[t].name).join(', ')}). No notes. Results feed your weak-spot list.`, btn: ['Start timed test', 'test'] });
   if (p.mock) tasks.push({ k: 'mock', txt: `<b>Mock exam ${p.mock}</b>: Session 1 (90 Q, 135 min) → break → Session 2 (90 Q, 135 min).${S.mocks[p.mock] ? ` Last result: ${S.mocks[p.mock].c}/${S.mocks[p.mock].n}.` : ''}`, btn: ['Start mock ' + p.mock, 'mock'] });
@@ -501,9 +503,11 @@ function renderProgress() {
   if (calc.length) h += '<h3>Weakest calculation types</h3><table class="tbl">' + calc.map(x => `<tr><td><span class="tag t-${x.g.t}">${x.g.t}</span> ${esc(x.g.name)}</td><td>${x.s.c}/${x.s.n}</td><td><button class="ghost sm" data-gen="${x.g.id}">Drill 10</button></td></tr>`).join('') + '</table>';
   h += '<h3>Recent sessions</h3>' + (S.hist.length ? '<table class="tbl"><tr><th>Date</th><th>Session</th><th>Score</th><th>Minutes</th></tr>' + S.hist.slice(0, 25).map(x => `<tr><td>${x.d}</td><td>${esc(x.title)}</td><td>${x.c}/${x.n} (${x.n ? Math.round(100 * x.c / x.n) : 0}%)</td><td>${x.min}</td></tr>`).join('') + '</table>' : '<p class="muted">None yet.</p>');
   h += `<h3 id="errlog">Error log <span class="muted">(${S.err.length} misses, newest first)</span></h3>` + (S.err.length ? S.err.slice(0, 60).map(x => `<div class="rev no"><span class="tag t-${x.t}">${esc(TOP[x.t].name)} · M${x.m}</span> <span class="muted">${x.d}</span><p>${esc(x.q)}</p><p>Your answer: <b>${esc(x.your || '—')}</b> · Correct: <b>${esc(x.a)}</b></p><p class="muted">${esc(x.e)}</p></div>`).join('') : '<p class="muted">No misses recorded yet.</p>');
-  h += `<h3>Backup and moving progress</h3><p class="muted">${window.WEB_BUILD ? 'This online version syncs your progress between your iPad and computer automatically when you are signed in. To bring over progress from the offline version on your PC, use "Copy progress code" there and "Paste progress code" here.' : 'Progress in this offline file lives in this browser only. To move it to the online (iPad) version: "Copy progress code" here, then "Paste progress code" there.'}</p>
+  if (window.PWA_BUILD) h += `<h3>Your Library on this iPad</h3><div id="libbox"></div>`;
+  h += `<h3>Backup and moving progress</h3><p class="muted">${window.PWA_BUILD ? 'Progress is saved inside this app on this device. Copy the progress code now and then and keep it somewhere safe (for example in Notes): if the app is deleted, the code brings everything back. To move progress between PC and iPad, copy the code on one and paste it on the other.' : window.WEB_BUILD ? 'This online version syncs your progress between your iPad and computer automatically when you are signed in. To bring over progress from the offline version on your PC, use "Copy progress code" there and "Paste progress code" here.' : 'Progress in this offline file lives in this browser only. To move it to the online (iPad) version: "Copy progress code" here, then "Paste progress code" there.'}</p>
    <div class="row wrap"><button class="ghost" id="cpy">Copy progress code</button><button class="ghost" id="pst">Paste progress code</button><button class="ghost ${window.WEB_BUILD ? 'hide' : ''}" id="exp">Export progress file</button><label class="ghost btnlike">Import progress <input type="file" id="imp" accept=".json" hidden></label><button class="ghost bad" id="rst">Reset everything</button></div><textarea id="codebox" class="hide" rows="4"></textarea>`;
   $('#v-progress').innerHTML = h;
+  if (window.PWA_BUILD && window.renderLibBox) window.renderLibBox($('#libbox'));
   document.querySelectorAll('[data-gen]').forEach(b => b.onclick = () => { const g = GENS.find(x => x.id === b.dataset.gen); startQuiz({ title: 'Drill: ' + g.name, items: Array.from({ length: 10 }, () => makeItem('gen', g)).filter(Boolean), feedback: true }); });
   $('#cpy').onclick = () => { const t = $('#codebox'); t.value = JSON.stringify(S); t.classList.remove('hide'); t.select(); try { navigator.clipboard.writeText(t.value).then(() => alertBox('Progress code copied. Paste it into the other version: Progress → Paste progress code.'), () => alertBox('Select all the text in the box and copy it.')); } catch (e) { alertBox('Select all the text in the box and copy it.'); } };
   $('#pst').onclick = () => { const t = $('#codebox'); if (t.classList.contains('hide') || !t.value.trim()) { t.value = ''; t.classList.remove('hide'); t.placeholder = 'Paste the progress code here, then tap "Paste progress code" again.'; t.focus(); return; }
@@ -568,7 +572,7 @@ function lecSection(t, m, open) {
   return `<details class="lec" ${open ? 'open' : ''}><summary><span class="tag t-${t}">${t} M${m}</span> <b>${esc(L.title)}</b> <span class="muted">≈ ${Math.max(3, Math.round(L.words / 90))} min</span>${S.done[k] ? ' <span class="cg">✓ read</span>' : ''}</summary>
     <div class="lecbody">${L.html}</div>
     <div class="row wrap lecfoot"><label class="chk2"><input type="checkbox" data-lec="${k}" ${S.done[k] ? 'checked' : ''}> I read this section and can recall its key points without looking</label>
-    ${lib && lib.href ? `<a href="${encodeURI(lib.href)}" target="_blank">Full module in the Library</a>` : ''}<button class="ghost sm" data-lprac="${t}:${m}">Practise this module</button></div></details>`;
+    ${lib && lib.href ? `<a href="${encodeURI(lib.href)}" target="_blank">Full module in the Library</a>` : pdfPtr(t, m)}<button class="ghost sm" data-lprac="${t}:${m}">Practise this module</button></div></details>`;
 }
 function renderLecture() {
   const d = LECDAY.d, p = PLAN[d - 1], LZ = lectureFor(d);
@@ -667,7 +671,9 @@ function renderOverview() {
   EXTRAS.forEach(e => { const dn = e.items.filter(i => S.done['x:' + i.href]).length;
     h += `<details><summary><b>${esc(e.folder.replace(/^\d+[ab]? /, ''))}</b> <span class="muted">${esc(e.group)} · ${dn}/${e.items.length}</span></summary>` + e.items.map(i => `<label class="los"><input type="checkbox" data-x="${esc(i.href)}" ${S.done['x:' + i.href] ? 'checked' : ''}> <a href="${encodeURI(i.href)}" target="_blank">${esc(i.name)}</a> <span class="muted">${i.kind === 'file' ? 'file' : ''}</span></label>`).join('') + `</details>`; });
   h += `</div><p class="muted small">Library home: <a href="${encodeURI('../Library/index.html')}" target="_blank">Library/index.html</a>. Bars update as you tick steps, modules and LOS, answer questions and learn flashcards.</p>`;
+  if (window.PWA_BUILD && !window.LIB_IMPORTED) h = `<div class="focus"><b>Add your Library</b> to get every module page, the LOS checklists, 1,528 glossary flashcards and the topic files inside this app, offline. <button id="golib">Add Library</button></div>` + h;
   $('#v-overview').innerHTML = h;
+  if ($('#golib')) $('#golib').onclick = () => { show('progress'); setTimeout(() => { const b = $('#libbox'); if (b) b.scrollIntoView(); }, 50); };
   $('#ovtoday').onclick = () => { curDay = elapsed > 0 ? null : 1; show('today'); };
   document.querySelectorAll('.part').forEach(x => x.onclick = () => { const g = x.dataset.go; if (g === 'ov-topics') $('#ov-topics').scrollIntoView({ behavior: 'smooth' }); else show(g); });
   document.querySelectorAll('.calday').forEach(b => b.onclick = () => { curDay = +b.dataset.day; show('today'); });
