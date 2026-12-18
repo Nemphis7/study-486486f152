@@ -15,9 +15,9 @@ let S = load();
 function load() {
   let s = {};
   try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
-  return Object.assign({ start: '2026-12-12', done: {}, los: {}, q: {}, g: {}, cards: {}, hist: [], err: [], mocks: {} }, s);
+  return Object.assign({ start: '2026-12-18', done: {}, los: {}, q: {}, g: {}, cards: {}, hist: [], err: [], mocks: {} }, s);
 }
-const PARTS = { main: ['start', 'done', 'los', 'mocks', 'mig1'], q: ['q', 'g'], cards: ['cards'], hist: ['hist'], err: ['err'] };
+const PARTS = { main: ['start', 'done', 'los', 'mocks', 'mig1', 'mig2'], q: ['q', 'g'], cards: ['cards'], hist: ['hist'], err: ['err'] };
 const SNAP = {}, DIRTY = new Set();
 const partJSON = k => JSON.stringify(PARTS[k].reduce((o, f) => (o[f] = S[f], o), {}));
 function initSnap() { S.at = S.at || {}; Object.keys(PARTS).forEach(k => { SNAP[k] = partJSON(k); S.at[k] = S.at[k] || 0; }); }
@@ -31,6 +31,8 @@ function save() {
 const SYNC = { db: null, base: null, t: null, state: 'local' };
 initSnap();
 if (!S.mig1) { if (S.start < '2026-12-12') S.start = '2026-12-12'; S.mig1 = true; }
+/* he finished Day 1 on Fri 18 Dec 2026: Day 1 moves to 18 Dec, Day 2 is Sat 19 Dec, the plan ends Thu 21 Jan 2027 */
+if (!S.mig2) { if (S.start === '2026-12-12') S.start = '2026-12-18'; S.mig2 = true; }
 try { save(); } catch (e) { /* storage blocked */ }
 function syncBadge(txt) { const el = $('#sync'); if (el) el.textContent = txt; }
 async function pullSync(first) {
@@ -514,7 +516,7 @@ function renderProgress() {
     try { const inc = JSON.parse(t.value); ask('Replace the progress here with the pasted progress?', () => { S = Object.assign(load(), inc); S.at = {}; Object.keys(PARTS).forEach(k => SNAP[k] = ''); save(); alertBox('Progress imported.'); renderProgress(); }); } catch (e) { alertBox('That text is not a valid progress code.'); } };
   $('#exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'cfa1-progress-' + today() + '.json'; a.click(); };
   $('#imp').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { S = Object.assign(load(), JSON.parse(t)); save(); alertBox('Progress imported.'); renderProgress(); } catch (err) { alertBox('That file could not be read.'); } }); };
-  $('#rst').onclick = () => ask('Delete ALL progress' + (SYNC.db ? ' (on every device)' : ' in this browser') + '? Copy a backup first if unsure.', () => { try { localStorage.removeItem(KEY); } catch (e) { } const keep = S.at; S = load(); S.mig1 = true; S.at = {}; Object.keys(PARTS).forEach(k => { SNAP[k] = ''; }); save(); renderProgress(); });
+  $('#rst').onclick = () => ask('Delete ALL progress' + (SYNC.db ? ' (on every device)' : ' in this browser') + '? Copy a backup first if unsure.', () => { try { localStorage.removeItem(KEY); } catch (e) { } const keep = S.at; S = load(); S.mig1 = true; S.mig2 = true; S.at = {}; Object.keys(PARTS).forEach(k => { SNAP[k] = ''; }); save(); renderProgress(); });
 }
 
 
