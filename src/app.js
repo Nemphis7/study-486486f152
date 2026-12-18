@@ -316,6 +316,8 @@ function buildTasks(d) {
   const p = PLAN[d - 1];
   const tasks = [];
   const nDue = dueCards().length;
+  /* first step of every study day: talk the concepts through with Claude before reading (asked 2026-12-18) */
+  if (p.kind !== 'mock') tasks.push({ k: 'talk', txt: `<b>Discuss today's concepts with Claude first (≈ 20–30 min).</b> Before you read anything, open the CFA project in the Claude app and let Claude quiz you on today's topics, one question at a time, with visuals. Explain each idea in your own words; Claude corrects you and fills the gaps. Then read the lecture to confirm and go deeper on your own.`, btn: ['Copy the prompt for Claude', 'talk'] });
   if (d > 1 && p.kind !== 'mock') tasks.push({ k: 'rev', txt: `<b>Spaced review (30 min).</b> Due flashcards (${nDue} due) + a 20-question mixed review of earlier topics. Retrieval + spacing + interleaving.`, btn: ['Start review quiz', 'review'], btn2: nDue ? ['Due flashcards', 'cardsdue'] : null });
   const LZ = lectureFor(d);
   if (LZ.main.length || LZ.recap.length || LZ.formulas || LZ.mix.length) tasks.push({ k: 'lec', txt: `<b>Today's lecture (≈ ${LZ.mins} min).</b> ${esc(lectureSummary(LZ))}. Read it in the app, then close it and recall the key points. Tick each section when done.`, btn: ['Open today\'s lecture', 'lecture'] });
@@ -342,7 +344,7 @@ function buildTasks(d) {
   if (p.kind === 'review' && p.mods.length) p.mods.forEach(([t, ms]) => tasks.push({ k: 'rr-' + t, txt: `<b>Redo ${esc(TOP[t].name)} questions</b> (modules ${ms.join(', ')}).`, btn: ['Start', 'redo-' + t] }));
   tasks.push({ k: 'err', txt: `<b>Error log (15 min).</b> For each miss today, write down why: concept gap, calculation slip or misread. Re-read the source section for concept gaps.`, btn: ['Open error log', 'errlog'] });
   tasks.push({ k: 'dump', txt: `<b>Brain dump (10 min).</b> Blank page, no notes: write today's key formulas, definitions and rules from memory. Then check and fix them. Sleep 7–9 hours: memory consolidates overnight.` });
-  const rank = { rev: 0, rep: 1, pre: 2, lec: 3 };
+  const rank = { talk: -1, rev: 0, rep: 1, pre: 2, lec: 3 };
   return tasks.map((t, i) => [t, i]).sort((a, b) => ((rank[a[0].k] ?? 9) - (rank[b[0].k] ?? 9)) || a[1] - b[1]).map(x => x[0]);
 }
 function renderToday() {
@@ -372,6 +374,12 @@ function setTodayCount(d) { const p = PLAN[d - 1]; let n = 0; p.mods.forEach(([t
 function act(a, d, key) {
   const p = PLAN[d - 1];
   if (a === 'review') { const it = setReview(d, 20); if (!it.length) return alertBox('Nothing to review yet: this starts from Day 2.'); startQuiz({ title: `Day ${d} spaced review`, items: it, feedback: true, doneKey: key }); }
+  if (a === 'talk') {
+    const LZ = lectureFor(d), txt = `Day ${d} of my CFA Level I plan (${fmtDate(dayDate(d))}): ${p.title}. Today's material: ${lectureSummary(LZ) || p.title}. Before I read anything, discuss these concepts with me: quiz me one question at a time, use visuals where they help, let me explain in my own words, and correct what I get wrong.`;
+    const show = () => ask('Copy this and paste it into the CFA project chat in the Claude app:\n\n' + txt, () => {});
+    try { navigator.clipboard.writeText(txt).then(() => alertBox('Prompt copied. Paste it into the CFA project chat in the Claude app.'), show); } catch (e) { show(); }
+    return;
+  }
   if (a === 'lecture') { LECDAY = { d, mode: 'main' }; show('lecture'); return; }
   if (a === 'repeat') { LECDAY = { d, mode: 'repeat' }; show('lecture'); return; }
   if (a === 'pretest') startQuiz({ title: `Day ${d} pretest`, items: setToday(d).slice(0, 8), feedback: true, doneKey: key });
